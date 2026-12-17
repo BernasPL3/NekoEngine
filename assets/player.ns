@@ -1,0 +1,8 @@
+ator Jogador {
+  sempre {
+    quando Tecla.Pressionada('W') { mover(0, 0, -4 * dt) }
+    quando Tecla.Pressionada('S') { mover(0, 0, 4 * dt) }
+    quando Tecla.Pressionada('A') { mover(-4 * dt, 0, 0) }
+    quando Tecla.Pressionada('D') { mover(4 * dt, 0, 0) }
+  }
+}
