@@ -30,6 +30,7 @@ FetchContent_Declare(imgui GIT_REPOSITORY https://github.com/ocornut/imgui GIT_T
 FetchContent_Declare(imnodes GIT_REPOSITORY https://github.com/Nelarius/imnodes GIT_TAG v0.5 GIT_SHALLOW ON SOURCE_SUBDIR no_cmake)
 FetchContent_Declare(jolt GIT_REPOSITORY https://github.com/jrouwe/JoltPhysics GIT_TAG v5.3.0 GIT_SHALLOW ON SOURCE_SUBDIR Build)
 set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
+set(ENABLE_ALL_WARNINGS OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(glfw glm glad imgui imnodes jolt)
 
 # ImGui + ImNodes como lib estática
