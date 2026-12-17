@@ -36,7 +36,13 @@ jobs:
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
 
       - name: Compilar
-        run: cmake --build build --config Release --parallel
+        run: |
+          cmake --build build --config Release --parallel > build.log 2>&1 || {
+            grep -nE "error|Error" build.log | head -30
+            echo "----- final do log -----"
+            tail -n 40 build.log
+            exit 1
+          }
 
       - name: Empacotar
         run: |
